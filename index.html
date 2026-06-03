@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Akash Real Estate — Buy Flats, Villas & New Projects in Chennai</title>
+<meta name="description" content="Akash Real Estate helps you buy, sell and rent homes across Chennai — Velachery, OMR, Anna Nagar, Adyar & ECR. RERA-registered, transparent pricing, home-loan help. Talk to an expert on WhatsApp." />
+<link rel="canonical" href="https://www.akashrealestate.in/" />
+<!-- Open Graph -->
+<meta property="og:title" content="Akash Real Estate — Your Home in Chennai, Made Simple" />
+<meta property="og:description" content="RERA-registered Chennai property experts. Buy, sell or rent with transparent pricing and home-loan assistance." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=75" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- Fonts (font-display swap) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css" />
+<!-- Schema.org RealEstateAgent / LocalBusiness -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@type":"RealEstateAgent",
+  "name":"Akash Real Estate","areaServed":"Chennai, Tamil Nadu",
+  "telephone":"+919000000000","email":"hello@akashrealestate.in",
+  "address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"TN","addressCountry":"IN"},
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"180"}
+}
+</script>
+</head>
+<body>
+
+<!-- ===== 7.1 STICKY HEADER ===== -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">A</span> Akash <span style="color:var(--color-accent)">.</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="properties.html">Properties</a>
+      <a href="properties.html?status=uc">Projects</a>
+      <a href="#sell">Sell Your Property</a>
+      <a href="#why">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost desktop-only" data-link="tel" href="#" data-analytics-event="call_click" aria-label="Call Akash Real Estate">📞 Call</a>
+      <a class="btn btn-wa" data-link="wa" href="#" data-analytics-event="whatsapp_click" aria-label="Chat on WhatsApp">WhatsApp</a>
+      <button class="hamburger" id="burger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="properties.html">Properties</a>
+    <a href="properties.html?status=uc">Projects</a>
+    <a href="#sell">Sell Your Property</a>
+    <a href="#why">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- ===== 7.2 HERO ===== -->
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="Modern apartment building in Chennai"></div>
+  <div class="wrap hero-inner">
+    <h1>Find Your Home in Chennai — Without the Guesswork.</h1>
+    <p class="sub">12 years, 40+ projects, 1,200+ happy families. Verified listings, transparent pricing and full paperwork support — from first visit to move-in.</p>
+    <p class="rera-line">RERA: <span data-fill="rera">TODO</span> &nbsp;·&nbsp; TODO: replace with real registration number</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa" data-link="wa" data-msg="Hi Akash, I'd like to talk to an expert about buying a home in Chennai." href="#" data-analytics-event="whatsapp_click" data-analytics-label="hero">💬 Talk to an Expert on WhatsApp</a>
+      <a class="btn btn-accent" href="properties.html" data-analytics-event="browse_click">Browse Properties</a>
+    </div>
+
+    <!-- property search -> routes to /properties with filters -->
+    <form class="searchbar" id="heroSearch" aria-label="Search properties">
+      <div class="field">
+        <label for="s-loc">Locality</label>
+        <select id="s-loc" name="locality"><option value="">Any locality</option></select>
+      </div>
+      <div class="field">
+        <label for="s-budget">Budget</label>
+        <select id="s-budget" name="budget">
+          <option value="">Any budget</option>
+          <option value="60">Up to ₹60 L</option>
+          <option value="100">Up to ₹1 Cr</option>
+          <option value="200">Up to ₹2 Cr</option>
+          <option value="999">₹2 Cr+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-bhk">BHK</label>
+        <select id="s-bhk" name="bhk"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </div>
+      <div class="field" style="justify-content:flex-end">
+        <label style="visibility:hidden">Go</label>
+        <button class="btn btn-primary" type="submit" data-analytics-event="search_submit">Search</button>
+      </div>
+    </form>
+
+    <div class="trust-strip" style="margin-top:20px">
+      <span class="pill"><span class="stars">★ 4.8</span> Google rating</span>
+      <span class="pill">✔ RERA-registered</span>
+      <span class="pill">✔ No hidden brokerage</span>
+      <span class="pill">⏱ Replies in 30 min · 9am–9pm</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7.3 QUICK LEAD BAR ===== -->
+<section class="leadbar">
+  <div class="wrap">
+    <form class="inner" id="quickLead" aria-label="Quick callback request">
+      <h3>Get a callback in 30 minutes</h3>
+      <div class="field"><label for="q-name">Name</label><input id="q-name" name="name" placeholder="Your name" required></div>
+      <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" inputmode="numeric" placeholder="10-digit mobile" required></div>
+      <div class="field"><label for="q-int">Interest</label>
+        <input id="q-int" name="interest" placeholder="e.g. 2 BHK in Velachery" list="loclist">
+        <datalist id="loclist"></datalist>
+      </div>
+      <button class="btn btn-accent" type="submit" data-analytics-event="lead_submit" data-analytics-label="quickbar">Request Callback</button>
+      <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off"><!-- honeypot -->
+    </form>
+    <p class="form-success" id="quickOk" style="color:#fff;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4)"></p>
+  </div>
+</section>
+
+<!-- ===== 7.4 FEATURED PROPERTIES ===== -->
+<section class="section" id="featured">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:26px">
+      <div><p class="eyebrow">Handpicked for you</p><h2>Featured Properties</h2></div>
+      <a class="btn btn-ghost" href="properties.html">View all properties →</a>
+    </div>
+    <div class="grid grid-3" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 7.5 BROWSE BY LOCALITY ===== -->
+<section class="section alt" id="localities">
+  <div class="wrap center">
+    <p class="eyebrow">Know your neighbourhood</p>
+    <h2>Browse by Locality</h2>
+    <p class="lead">From the IT corridor on OMR to the calm of ECR — explore homes in Chennai's most-loved areas.</p>
+    <div class="grid grid-4" id="localityGrid" style="margin-top:30px"></div>
+  </div>
+</section>
+
+<!-- ===== 7.6 WHY AKASH ===== -->
+<section class="section" id="why">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Why families trust us</p><h2>Why Akash</h2></div>
+    <div class="grid grid-3" style="margin-top:30px">
+      <div class="card benefit reveal"><div class="ic">📜</div><h3>RERA-registered</h3><p>Every project we list is verified. You always know who you're dealing with.</p></div>
+      <div class="card benefit reveal"><div class="ic">🔍</div><h3>Legal verification</h3><p>We check EC, patta and CMDA/DTCP approvals so your title is clean before you commit.</p></div>
+      <div class="card benefit reveal"><div class="ic">🏦</div><h3>Home-loan assistance</h3><p>Tie-ups with leading banks. We help you compare rates and get sanctioned faster.</p></div>
+      <div class="card benefit reveal"><div class="ic">💸</div><h3>Transparent pricing</h3><p>No hidden brokerage or surprise charges. What we quote is what you pay.</p></div>
+      <div class="card benefit reveal"><div class="ic">🤝</div><h3>Post-sale support</h3><p>Registration, handover and move-in — we stay with you after the deal closes.</p></div>
+      <div class="card benefit reveal"><div class="ic">📍</div><h3>Local experts</h3><p>Chennai is all we do. Real, on-ground knowledge of every locality and price trend.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7.7 HOW IT WORKS ===== -->
+<section class="section alt">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Simple, start to finish</p><h2>How It Works</h2></div>
+    <div class="steps" style="margin-top:30px">
+      <div class="card step reveal"><div class="num"></div><h3>Enquire</h3><p>Tell us your budget and preferred area on WhatsApp or by phone.</p></div>
+      <div class="card step reveal"><div class="num"></div><h3>Shortlist &amp; visit</h3><p>We curate matching homes and arrange site visits at your convenience.</p></div>
+      <div class="card step reveal"><div class="num"></div><h3>Paperwork &amp; loan</h3><p>We verify documents and help you secure the best home-loan offer.</p></div>
+      <div class="card step reveal"><div class="num"></div><h3>Move in</h3><p>Registration, handover and keys — we handle the details with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7.8 TESTIMONIALS ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Real families, real homes</p><h2>What Our Customers Say</h2>
+      <p class="form-note">TODO: replace with real, named testimonials &amp; consent before publishing.</p></div>
+    <div class="grid grid-3" style="margin-top:26px">
+      <div class="card tcard reveal"><div class="stars">★★★★★</div>
+        <p class="quote">"As a first-time buyer I was nervous about documentation. Akash's team checked everything and got my home loan sorted in days."</p>
+        <div class="who"><div class="avatar">RK</div><div><b>Ramesh K.</b><small>Bought 2 BHK · Velachery</small></div></div></div>
+      <div class="card tcard reveal"><div class="stars">★★★★★</div>
+        <p class="quote">"I'm an NRI and did the entire process over WhatsApp and video calls. Transparent pricing, no surprises. Highly recommend."</p>
+        <div class="who"><div class="avatar">PS</div><div><b>Priya S.</b><small>Bought 3 BHK · OMR</small></div></div></div>
+      <div class="card tcard reveal"><div class="stars">★★★★★</div>
+        <p class="quote">"They sold my flat in three weeks at a fair price and handled all the paperwork. Genuinely hassle-free."</p>
+        <div class="who"><div class="avatar">AV</div><div><b>Arun V.</b><small>Sold 2 BHK · Adyar</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7.9 STATS BAND ===== -->
+<section class="section stats">
+  <div class="wrap grid grid-4">
+    <div class="stat"><div class="n"><span data-count="12">0</span></div><div class="l">Years in business</div></div>
+    <div class="stat"><div class="n"><span data-count="40" data-suffix="+">0</span></div><div class="l">Projects completed</div></div>
+    <div class="stat"><div class="n"><span data-count="1200" data-suffix="+">0</span></div><div class="l">Families served</div></div>
+    <div class="stat"><div class="n"><span data-count="10" data-suffix="+">0</span></div><div class="l">Localities covered</div></div>
+  </div>
+</section>
+
+<!-- ===== 7.10 SELL CTA STRIP ===== -->
+<section class="section" id="sell">
+  <div class="wrap">
+    <div class="sell-strip reveal">
+      <div><h2>Want to sell? Get a free valuation in 24 hours.</h2>
+        <p>No upfront fee. Wide buyer network. We handle the paperwork end-to-end.</p></div>
+      <a class="btn btn-accent" data-link="wa" data-msg="Hi Akash, I want a free valuation for my property in Chennai." href="#" data-analytics-event="sell_click">Get a Free Valuation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7.11 BLOG / GUIDES ===== -->
+<section class="section alt" id="blog">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Buyer guides &amp; insights</p><h2>From Our Blog</h2></div>
+    <div class="grid grid-3" style="margin-top:26px">
+      <article class="card post reveal"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=70')"></div>
+        <div class="body"><span class="tag">Legal</span><h3>Stamp Duty &amp; Registration in Tamil Nadu (2026)</h3><p>What you'll actually pay over the sale price, and how to budget for it.</p></div></article>
+      <article class="card post reveal"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=70')"></div>
+        <div class="body"><span class="tag">Localities</span><h3>Best Chennai Localities for Families in 2026</h3><p>Schools, connectivity and price trends across Velachery, Adyar and OMR.</p></div></article>
+      <article class="card post reveal"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=700&q=70')"></div>
+        <div class="body"><span class="tag">Home loans</span><h3>How Much Home Loan Can You Really Afford?</h3><p>A simple way to work out your EMI comfort zone before you start looking.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7.12 FAQ ===== -->
+<section class="section" id="faq">
+  <div class="wrap" style="max-width:840px">
+    <div class="center"><p class="eyebrow">Good to know</p><h2>Frequently Asked Questions</h2></div>
+    <div style="margin-top:28px">
+      <div class="faq-item"><button class="faq-q">Do you charge brokerage? <span class="chev">▾</span></button><div class="faq-a"><p>Our charges are disclosed upfront with no hidden fees. For most deals the developer or seller pays; where a buyer fee applies, you'll know the exact amount before you commit.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Are your listings RERA-approved? <span class="chev">▾</span></button><div class="faq-a"><p>Yes. We list RERA-registered projects and verify approvals, EC and patta for resale properties before recommending them.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Can you help me get a home loan? <span class="chev">▾</span></button><div class="faq-a"><p>Absolutely. We have tie-ups with leading banks and help you compare interest rates, prepare documents and get your loan sanctioned quickly.</p></div></div>
+      <div class="faq-item"><button class="faq-q">I'm an NRI — can I buy remotely? <span class="chev">▾</span></button><div class="faq-a"><p>Yes. Many of our NRI customers complete the process over WhatsApp and video tours. We assist with documentation, power of attorney and registration.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What documents should I check before buying? <span class="chev">▾</span></button><div class="faq-a"><p>Key documents include the sale deed, encumbrance certificate (EC), patta/chitta, approved building plan and RERA registration. We verify these as part of every transaction.</p></div></div>
+      <div class="faq-item"><button class="faq-q">How fast can you sell my property? <span class="chev">▾</span></button><div class="faq-a"><p>It depends on locality and pricing, but with our buyer network and marketing many homes receive serious enquiries within a few weeks. Start with a free valuation.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7.13 FINAL CTA + CONTACT ===== -->
+<section class="section alt" id="contact">
+  <div class="wrap grid grid-2" style="align-items:start;gap:34px">
+    <div>
+      <p class="eyebrow">Let's talk</p>
+      <h2>Ready to find your home?</h2>
+      <p class="lead">Tell us what you're looking for and we'll send you matching options today. Prefer to talk? Call or WhatsApp us directly.</p>
+      <p style="margin-top:16px"><strong>Phone:</strong> <a data-link="tel" href="#"><span data-fill="phone">TODO</span></a><br>
+         <strong>Email:</strong> <a data-fill="email" href="#">TODO</a><br>
+         <strong>Office:</strong> <span data-fill="address">TODO</span><br>
+         <strong>Hours:</strong> 9:00am – 9:00pm, all days</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn btn-wa" data-link="wa" href="#" data-analytics-event="whatsapp_click">💬 WhatsApp us</a>
+        <a class="btn btn-primary" data-link="tel" href="#" data-analytics-event="call_click">📞 Call now</a>
+      </div>
+      <!-- TODO: replace with real Google Maps embed -->
+      <div style="margin-top:18px;background:#dde6ef;border-radius:12px;height:200px;display:grid;place-items:center;color:var(--color-muted);font-weight:600">TODO: Google Maps embed ({{GOOGLE_MAPS_EMBED_URL}})</div>
+    </div>
+    <form class="form-card" id="contactForm" aria-label="Enquiry form">
+      <h3 style="margin-bottom:14px">Send an enquiry</h3>
+      <div class="form-grid">
+        <div class="row">
+          <div><label for="c-name">Name*</label><input id="c-name" name="name" required></div>
+          <div><label for="c-phone">Phone*</label><input id="c-phone" name="phone" inputmode="numeric" required><span class="field-error" id="c-phone-err">Enter a valid 10-digit Indian mobile number.</span></div>
+        </div>
+        <div class="row">
+          <div><label for="c-budget">Budget</label><select id="c-budget" name="budget"><option value="">Select</option><option>Up to ₹60 L</option><option>₹60 L – ₹1 Cr</option><option>₹1 – 2 Cr</option><option>₹2 Cr+</option></select></div>
+          <div><label for="c-loc">Preferred locality</label><select id="c-loc" name="locality"><option value="">Any</option></select></div>
+        </div>
+        <div><label for="c-int">Property interest</label><input id="c-int" name="interest" placeholder="e.g. 3 BHK ready-to-move in OMR"></div>
+        <div><label for="c-msg">Message</label><textarea id="c-msg" name="message" placeholder="Tell us what you're looking for..."></textarea></div>
+        <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off"><!-- honeypot -->
+        <button class="btn btn-accent btn-block" type="submit" data-analytics-event="lead_submit" data-analytics-label="contact">Send Enquiry</button>
+        <p class="form-note">By submitting you agree to be contacted about your enquiry. We reply within 30 minutes, 9am–9pm.</p>
+        <div class="form-success" id="contactOk"></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:10px"><span class="mark">A</span> Akash</div>
+        <p>Your home in Chennai, made simple. RERA-registered property experts for buying, selling and renting across the city.</p>
+        <p class="rera-badge">RERA: <span data-fill="rera">TODO</span></p>
+      </div>
+      <div><h4>Explore</h4>
+        <a href="properties.html">Properties</a><a href="properties.html?status=uc">New Projects</a><a href="#sell">Sell Your Property</a><a href="#blog">Blog</a></div>
+      <div><h4>Company</h4>
+        <a href="#why">About Us</a><a href="#faq">FAQs</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></div>
+      <div><h4>Get a callback</h4>
+        <form id="footerLead" class="form-grid">
+          <input name="name" placeholder="Name" required>
+          <input name="phone" placeholder="Phone" inputmode="numeric" required>
+          <button class="btn btn-accent" type="submit" data-analytics-event="lead_submit" data-analytics-label="footer">Request Callback</button>
+          <p class="form-success" id="footerOk" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr"></span> Akash Real Estate. All rights reserved.</span>
+      <span>Images &amp; prices are indicative and subject to change. <span data-fill="address">TODO: address</span></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 7.14 STICKY MOBILE ACTION BAR ===== -->
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a class="call" data-link="tel" href="#" data-analytics-event="call_click"><span class="ic">📞</span>Call</a>
+  <a class="wa" data-link="wa" href="#" data-analytics-event="whatsapp_click"><span class="ic">💬</span>WhatsApp</a>
+  <a class="enq" href="#contact" data-analytics-event="enquire_click"><span class="ic">✉️</span>Enquire</a>
+</nav>
+
+<!-- ===== CONSENT NOTICE ===== -->
+<div class="consent" id="consent">
+  <p>We use cookies to improve your experience and measure site performance. See our <a href="privacy.html" style="color:var(--color-primary);font-weight:700">Privacy Policy</a>.</p>
+  <button class="btn btn-primary" id="consentOk" style="min-height:40px">Got it</button>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+/* ---- Homepage-specific rendering ---- */
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+// populate locality dropdowns + datalist
+const locSelects = [document.getElementById("s-loc"), document.getElementById("c-loc")];
+LOCALITIES.forEach(l=>{
+  locSelects.forEach(sel=>{ if(sel){const o=document.createElement("option");o.value=l;o.textContent=l;sel.appendChild(o);} });
+  const d=document.getElementById("loclist"); if(d){const o=document.createElement("option");o.value=l;d.appendChild(o);}
+});
+
+// featured: first 6
+function propCard(p){
+  const priceHtml = p.txn==="rent" ? `${rentFmt(p.rent)}` : `${inr(p.priceL)}`;
+  const badge = p.status==="ready" ? `<span class="badge ready">Ready to Move</span>` : `<span class="badge uc">Under Construction</span>`;
+  const waMsg = `Hi Akash, I'm interested in ${p.name} (${p.slug}) — ${p.bhk} BHK in ${p.locality}. Please share details.`;
+  return `<article class="card prop reveal">
+    <div class="photo" style="background-image:url('${p.img}')">${badge}
+      <button class="save" aria-label="Save property" onclick="toggleSave(this,'${p.slug}')">♡</button></div>
+    <div class="body">
+      <div class="price">${priceHtml}</div>
+      <div class="name">${p.name}</div>
+      <div class="loc">${p.bhk} BHK · ${p.locality}, Chennai</div>
+      <div class="specs"><span><b>${p.bhk}</b> Beds</span><span><b>${p.baths}</b> Baths</span><span><b>${p.sqft.toLocaleString('en-IN')}</b> sqft</span></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="properties.html?slug=${p.slug}" data-analytics-event="view_property">Details</a>
+        <a class="btn btn-wa" href="${waLink(waMsg)}" data-analytics-event="whatsapp_click">WhatsApp</a>
+      </div>
+    </div></article>`;
+}
+document.getElementById("featuredGrid").innerHTML = PROPERTIES.slice(0,6).map(propCard).join("");
+
+function toggleSave(btn,slug){
+  if(SAVED.has(slug)){SAVED.delete(slug);btn.classList.remove("on");btn.textContent="♡";}
+  else{SAVED.add(slug);btn.classList.add("on");btn.textContent="♥";pushDataLayer({event:"save_property",slug});}
+}
+
+// locality tiles
+const locImgs={Velachery:"1486325212027-8081e485255e",OMR:"1512917774080-9991f1c4c750",
+ "Anna Nagar":"1545324418-cc1a3fa10c00",Adyar:"1600585154526-990dced4db0d",Porur:"1567496898669-ee935f5f647a",
+ Tambaram:"1502672260266-1c1ef2d93688",Perumbakkam:"1560448204-e02f11c3d0e2",Medavakkam:"1493809842364-78817add7ffb",
+ Sholinganallur:"1605276374104-dee2a0ed3cd6",ECR:"1613490493576-7fde63acd811"};
+document.getElementById("localityGrid").innerHTML = LOCALITIES.map(l=>
+  `<a class="loc-tile reveal" href="properties.html?locality=${encodeURIComponent(l)}" style="background-image:url('https://images.unsplash.com/photo-${locImgs[l]||'1560448204-e02f11c3d0e2'}?w=500&q=65')" data-analytics-event="locality_click"><span>${l}</span></a>`
+).join("");
+
+// hero search -> properties.html with query
+document.getElementById("heroSearch").addEventListener("submit",e=>{
+  e.preventDefault();
+  const q=new URLSearchParams(new FormData(e.target));
+  pushDataLayer({event:"search_submit",query:q.toString()});
+  location.href="properties.html?"+q.toString();
+});
+
+// ---- lead forms ----
+function wireLead(formId, okId, label){
+  const form=document.getElementById(formId); if(!form) return;
+  form.addEventListener("submit", async e=>{
+    e.preventDefault();
+    if(form.company && form.company.value) return;           // honeypot
+    const phone=form.phone ? form.phone.value : "";
+    if(phone && !isValidIndianPhone(phone)){
+      const err=document.getElementById("c-phone-err"); if(err)err.classList.add("show");
+      if(form.phone) form.phone.focus(); return;
+    }
+    const ok=document.getElementById(okId);
+    const data=await submitLead(form,{name:label});
+    const msg=`Hi Akash, I'm ${data.name||""} (${data.phone||""}). Interested in: ${data.interest||data.locality||"a home in Chennai"}.`;
+    if(ok){ ok.classList.add("show"); ok.innerHTML=`✅ Thanks! We'll call you shortly. Prefer instant? <a href="${waLink(msg)}" style="text-decoration:underline">Message us on WhatsApp →</a>`; }
+    form.reset();
+  });
+}
+wireLead("quickLead","quickOk","quickbar");
+wireLead("contactForm","contactOk","contact");
+wireLead("footerLead","footerOk","footer");
+// clear phone error on input
+const cp=document.getElementById("c-phone"); if(cp)cp.addEventListener("input",()=>document.getElementById("c-phone-err").classList.remove("show"));
+</script>
+</body>
+</html>

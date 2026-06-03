@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Properties for Sale & Rent in Chennai | Akash Real Estate</title>
+<meta name="description" content="Browse verified 1, 2, 3 & 4 BHK flats and villas for sale and rent across Chennai — Velachery, OMR, Anna Nagar, Adyar, ECR & more. Filter by budget, BHK and status." />
+<link rel="canonical" href="https://www.akashrealestate.in/properties" />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark">A</span> Akash <span style="color:var(--color-accent)">.</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="properties.html">Properties</a>
+      <a href="properties.html?status=uc">Projects</a>
+      <a href="index.html#sell">Sell Your Property</a>
+      <a href="index.html#why">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost desktop-only" data-link="tel" href="#" data-analytics-event="call_click">📞 Call</a>
+      <a class="btn btn-wa" data-link="wa" href="#" data-analytics-event="whatsapp_click">WhatsApp</a>
+      <button class="hamburger" id="burger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="properties.html">Properties</a><a href="properties.html?status=uc">Projects</a>
+    <a href="index.html#sell">Sell Your Property</a><a href="index.html#why">About</a><a href="index.html#contact">Contact</a>
+  </div>
+</header>
+
+<section class="section" style="padding-top:40px">
+  <div class="wrap">
+    <p class="eyebrow">Verified listings in Chennai</p>
+    <h1 style="font-size:clamp(28px,5vw,40px)">Properties for Sale &amp; Rent</h1>
+
+    <!-- Filter bar -->
+    <form class="form-card" id="filters" style="margin:22px 0;display:grid;grid-template-columns:repeat(5,1fr) auto;gap:12px;align-items:end" aria-label="Filter properties">
+      <div><label for="f-loc">Locality</label><select id="f-loc" name="locality"><option value="">All</option></select></div>
+      <div><label for="f-bhk">BHK</label><select id="f-bhk" name="bhk"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      <div><label for="f-txn">Type</label><select id="f-txn" name="txn"><option value="">Buy / Rent</option><option value="sale">Buy</option><option value="rent">Rent</option></select></div>
+      <div><label for="f-status">Status</label><select id="f-status" name="status"><option value="">Any</option><option value="ready">Ready to move</option><option value="uc">Under construction</option></select></div>
+      <div><label for="f-sort">Sort</label><select id="f-sort" name="sort"><option value="">Relevance</option><option value="low">Price: low → high</option><option value="high">Price: high → low</option><option value="area">Area: large first</option></select></div>
+      <div><button class="btn btn-primary" type="submit">Apply</button></div>
+      <div style="grid-column:1/-1"><label for="f-budget">Max budget: <strong id="budgetOut">Any</strong></label>
+        <input id="f-budget" name="budget" type="range" min="40" max="320" step="5" value="320" style="width:100%"></div>
+    </form>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+      <span class="form-note" id="count"></span>
+      <button class="btn btn-ghost" id="reset" style="min-height:40px">Reset filters</button>
+    </div>
+
+    <div class="grid grid-3" id="grid"></div>
+    <div id="empty" style="display:none;text-align:center;padding:40px">
+      <h3>No exact matches — tell us what you want</h3>
+      <p class="form-note">We'll search our wider inventory and developer network for you.</p>
+      <a class="btn btn-accent" data-link="wa" data-msg="Hi Akash, I couldn't find an exact match on your site. Here's what I'm looking for:" href="#">Tell us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DETAIL MODAL ===== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Property details">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="photo" id="m-photo" style="aspect-ratio:16/9;background-size:cover;background-position:center"></div>
+    <div style="padding:24px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:start">
+        <div><div class="price" id="m-price"></div><h2 id="m-name" style="font-size:26px"></h2><p class="loc" id="m-loc" style="color:var(--color-muted)"></p></div>
+        <span class="badge" id="m-badge" style="position:static"></span>
+      </div>
+      <p id="m-desc" style="color:var(--color-muted)"></p>
+
+      <!-- specs table -->
+      <table style="width:100%;border-collapse:collapse;margin:12px 0;font-size:14px" id="m-specs"></table>
+
+      <!-- EMI calculator -->
+      <div class="emi" id="emiBox">
+        <strong>Home-loan EMI calculator</strong>
+        <div class="out"><span id="emiOut">—</span> <span style="font-size:14px;color:var(--color-muted);font-weight:600">/ month*</span></div>
+        <div style="margin-top:12px">
+          <div class="row"><span>Loan amount</span><span id="laOut"></span></div>
+          <input id="la" type="range" min="500000" max="40000000" step="100000">
+          <div class="row"><span>Interest rate</span><span id="rOut"></span></div>
+          <input id="rate" type="range" min="7" max="12" step="0.05" value="8.5">
+          <div class="row"><span>Tenure</span><span id="tOut"></span></div>
+          <input id="tenure" type="range" min="5" max="30" step="1" value="20">
+        </div>
+        <p class="form-note" style="margin:8px 0 0">*Indicative. Actual EMI depends on bank, profile and charges.</p>
+      </div>
+
+      <!-- enquiry -->
+      <h3 style="margin:18px 0 10px">Enquire about this property</h3>
+      <form id="propLead" class="form-grid">
+        <div class="row">
+          <div><label for="p-name">Name*</label><input id="p-name" name="name" required></div>
+          <div><label for="p-phone">Phone*</label><input id="p-phone" name="phone" inputmode="numeric" required><span class="field-error" id="p-phone-err">Enter a valid 10-digit mobile.</span></div>
+        </div>
+        <input type="hidden" name="property" id="p-property">
+        <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-accent" type="submit" data-analytics-event="lead_submit" data-analytics-label="property_detail">Request Details</button>
+          <a class="btn btn-wa" id="m-wa" href="#" data-analytics-event="whatsapp_click">💬 WhatsApp</a>
+          <a class="btn btn-primary" id="m-visit" data-link="wa" href="#" data-analytics-event="site_visit">📅 Book Site Visit</a>
+        </div>
+        <div class="form-success" id="propOk"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap footer-bottom" style="border:none">
+    <span>© <span id="yr"></span> Akash Real Estate. Prices &amp; images indicative.</span>
+    <a href="index.html" style="color:#fff">← Back to home</a>
+  </div>
+</footer>
+
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a class="call" data-link="tel" href="#"><span class="ic">📞</span>Call</a>
+  <a class="wa" data-link="wa" href="#"><span class="ic">💬</span>WhatsApp</a>
+  <a class="enq" href="index.html#contact"><span class="ic">✉️</span>Enquire</a>
+</nav>
+
+<script src="assets/site.js"></script>
+<script>
+document.getElementById("yr").textContent=new Date().getFullYear();
+const params=new URLSearchParams(location.search);
+
+// populate locality filter
+LOCALITIES.forEach(l=>{const o=document.createElement("option");o.value=l;o.textContent=l;document.getElementById("f-loc").appendChild(o);});
+
+// preset filters from query
+const f={loc:document.getElementById("f-loc"),bhk:document.getElementById("f-bhk"),txn:document.getElementById("f-txn"),
+ status:document.getElementById("f-status"),sort:document.getElementById("f-sort"),budget:document.getElementById("f-budget")};
+if(params.get("locality"))f.loc.value=params.get("locality");
+if(params.get("bhk"))f.bhk.value=params.get("bhk");
+if(params.get("txn"))f.txn.value=params.get("txn");
+if(params.get("status"))f.status.value=params.get("status");
+if(params.get("budget"))f.budget.value=Math.min(320,params.get("budget"));
+
+function budgetLabel(){const v=+f.budget.value;document.getElementById("budgetOut").textContent=v>=320?"Any":inr(v);}
+f.budget.addEventListener("input",budgetLabel);budgetLabel();
+
+function priceOf(p){return p.txn==="rent"? (p.rent/100000) : p.priceL;} // normalise for sort
+function render(){
+  let list=PROPERTIES.filter(p=>
+    (!f.loc.value||p.locality===f.loc.value)&&
+    (!f.bhk.value||p.bhk===+f.bhk.value)&&
+    (!f.txn.value||p.txn===f.txn.value)&&
+    (!f.status.value||p.status===f.status.value)&&
+    (p.txn==="rent"|| +f.budget.value>=320 || p.priceL<=+f.budget.value)
+  );
+  if(f.sort.value==="low")list.sort((a,b)=>priceOf(a)-priceOf(b));
+  if(f.sort.value==="high")list.sort((a,b)=>priceOf(b)-priceOf(a));
+  if(f.sort.value==="area")list.sort((a,b)=>b.sqft-a.sqft);
+
+  document.getElementById("count").textContent=list.length+" propert"+(list.length===1?"y":"ies")+" found";
+  document.getElementById("empty").style.display=list.length?"none":"block";
+  document.getElementById("grid").innerHTML=list.map(card).join("");
+}
+function card(p){
+  const price=p.txn==="rent"?rentFmt(p.rent):inr(p.priceL);
+  const badge=p.status==="ready"?'<span class="badge ready">Ready to Move</span>':'<span class="badge uc">Under Construction</span>';
+  return `<article class="card prop">
+    <div class="photo" style="background-image:url('${p.img}')">${badge}
+      <button class="save" aria-label="Save" onclick="event.stopPropagation();toggleSave(this,'${p.slug}')">♡</button></div>
+    <div class="body" onclick="openProp('${p.slug}')" style="cursor:pointer">
+      <div class="price">${price}</div>
+      <div class="name">${p.name}</div>
+      <div class="loc">${p.bhk} BHK · ${p.locality}, Chennai</div>
+      <div class="specs"><span><b>${p.bhk}</b> Beds</span><span><b>${p.baths}</b> Baths</span><span><b>${p.sqft.toLocaleString('en-IN')}</b> sqft</span></div>
+      <div class="actions" onclick="event.stopPropagation()">
+        <button class="btn btn-primary" onclick="openProp('${p.slug}')" data-analytics-event="view_property">Details</button>
+        <a class="btn btn-wa" href="${waLink('Hi Akash, I am interested in '+p.name+' ('+p.slug+'). Please share details.')}" data-analytics-event="whatsapp_click">WhatsApp</a>
+      </div>
+    </div></article>`;
+}
+function toggleSave(btn,slug){if(SAVED.has(slug)){SAVED.delete(slug);btn.classList.remove("on");btn.textContent="♡";}else{SAVED.add(slug);btn.classList.add("on");btn.textContent="♥";pushDataLayer({event:"save_property",slug});}}
+
+document.getElementById("filters").addEventListener("submit",e=>{e.preventDefault();render();pushDataLayer({event:"filter_apply"});});
+document.getElementById("reset").addEventListener("click",()=>{document.getElementById("filters").reset();f.budget.value=320;budgetLabel();render();});
+
+// ---- detail modal + EMI ----
+const modal=document.getElementById("modal");
+let current=null;
+function openProp(slug){
+  const p=PROPERTIES.find(x=>x.slug===slug); if(!p)return; current=p;
+  document.getElementById("m-photo").style.backgroundImage=`url('${p.img}')`;
+  document.getElementById("m-price").textContent=p.txn==="rent"?rentFmt(p.rent):inr(p.priceL);
+  document.getElementById("m-name").textContent=p.name;
+  document.getElementById("m-loc").textContent=`${p.bhk} BHK · ${p.locality}, Chennai`;
+  document.getElementById("m-desc").textContent=p.desc;
+  const badge=document.getElementById("m-badge");
+  badge.className="badge "+(p.status==="ready"?"ready":"uc");
+  badge.textContent=p.status==="ready"?"Ready to Move":"Under Construction";
+  const pricePerSqft=p.txn==="rent"?"—":"₹"+Math.round(p.priceL*100000/p.sqft).toLocaleString("en-IN")+" / sqft";
+  document.getElementById("m-specs").innerHTML=[
+    ["Configuration",p.bhk+" BHK"],["Built-up area",p.sqft.toLocaleString("en-IN")+" sqft"],
+    ["Price / sqft",pricePerSqft],["Facing",p.facing],["Floor",p.floor],
+    ["Status",p.possession],["RERA ID",CONFIG.RERA_REG_NO]
+  ].map(([k,v])=>`<tr style="border-bottom:1px solid var(--color-line)"><td style="padding:8px 0;color:var(--color-muted)">${k}</td><td style="padding:8px 0;text-align:right;font-weight:700">${v}</td></tr>`).join("");
+
+  document.getElementById("p-property").value=p.name+" ("+p.slug+")";
+  const waMsg=`Hi Akash, I'm interested in ${p.name} (${p.slug}) — ${p.bhk} BHK in ${p.locality}. Please share details and price.`;
+  document.getElementById("m-wa").href=waLink(waMsg);
+  document.getElementById("m-visit").setAttribute("data-msg",`Hi Akash, I'd like to book a site visit for ${p.name} (${p.slug}).`);
+  document.getElementById("m-visit").href=waLink(`Hi Akash, I'd like to book a site visit for ${p.name} (${p.slug}).`);
+
+  // EMI defaults from price (loan ~ 80% of price for sale; rent uses notional)
+  const base=p.txn==="rent"? p.rent*100 : p.priceL*100000*0.8;
+  document.getElementById("la").value=Math.min(40000000,Math.max(500000,Math.round(base)));
+  calcEMI();
+  document.getElementById("propOk").classList.remove("show");
+  modal.classList.add("open"); document.body.style.overflow="hidden";
+  pushDataLayer({event:"view_property",slug:p.slug});
+  history.replaceState(null,"","properties.html?slug="+p.slug);
+}
+function closeModal(){modal.classList.remove("open");document.body.style.overflow="";}
+document.getElementById("modalClose").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+
+function calcEMI(){
+  const P=+document.getElementById("la").value, r=+document.getElementById("rate").value/12/100, n=+document.getElementById("tenure").value*12;
+  const emi=r===0?P/n:(P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  document.getElementById("emiOut").textContent="₹"+Math.round(emi).toLocaleString("en-IN");
+  document.getElementById("laOut").textContent=inr(Math.round(P/100000));
+  document.getElementById("rOut").textContent=document.getElementById("rate").value+"%";
+  document.getElementById("tOut").textContent=document.getElementById("tenure").value+" yrs";
+}
+["la","rate","tenure"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{calcEMI();}));
+document.getElementById("emiBox").addEventListener("change",()=>pushDataLayer({event:"emi_used"}));
+
+// property enquiry form
+document.getElementById("propLead").addEventListener("submit",async e=>{
+  e.preventDefault(); const form=e.target;
+  if(form.company.value)return;
+  if(!isValidIndianPhone(form.phone.value)){document.getElementById("p-phone-err").classList.add("show");form.phone.focus();return;}
+  const data=await submitLead(form,{name:"property_detail"});
+  const msg=`Hi Akash, I'm ${data.name} (${data.phone}). Interested in ${data.property}.`;
+  const ok=document.getElementById("propOk");
+  ok.classList.add("show");ok.innerHTML=`✅ Thanks! We'll contact you about this property. <a href="${waLink(msg)}" style="text-decoration:underline">WhatsApp now →</a>`;
+  form.reset();
+});
+document.getElementById("p-phone").addEventListener("input",()=>document.getElementById("p-phone-err").classList.remove("show"));
+
+render();
+if(params.get("slug"))openProp(params.get("slug"));
+</script>
+</body>
+</html>
